@@ -32,5 +32,7 @@ public class Usuario {
 
     private String area;
     private String sucursal;
-    private boolean activo = true;
+
+    @Builder.Default
+    private Boolean activo = true;
 }
