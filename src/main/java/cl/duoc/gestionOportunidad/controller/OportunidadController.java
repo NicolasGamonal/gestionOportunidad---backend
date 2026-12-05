@@ -1,7 +1,6 @@
 package cl.duoc.gestionOportunidad.controller;
 
 import cl.duoc.gestionOportunidad.dto.AsignarOportunidadRequestDTO;
-import cl.duoc.gestionOportunidad.dto.DashboardResumenDTO;
 import cl.duoc.gestionOportunidad.model.Oportunidad;
 import cl.duoc.gestionOportunidad.service.OportunidadService;
 import jakarta.validation.Valid;
@@ -12,30 +11,31 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+// Controller de la entidad Oportunidad: CRUD y reasignacion de responsable.
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/oportunidades")
 @CrossOrigin(origins = "*")
 @RequiredArgsConstructor
 public class OportunidadController {
 
     private final OportunidadService oportunidadService;
 
-    @GetMapping("/oportunidades")
+    @GetMapping
     public ResponseEntity<List<Oportunidad>> listar(@RequestParam(required = false) Long usuarioId) {
         return ResponseEntity.ok(oportunidadService.listar(usuarioId));
     }
 
-    @GetMapping("/oportunidades/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<Oportunidad> obtener(@PathVariable Long id) {
         return ResponseEntity.ok(oportunidadService.obtenerPorId(id));
     }
 
-    @PostMapping("/oportunidades")
+    @PostMapping
     public ResponseEntity<Oportunidad> crear(@Valid @RequestBody Oportunidad oportunidad) {
         return ResponseEntity.status(HttpStatus.CREATED).body(oportunidadService.crear(oportunidad));
     }
 
-    @PutMapping("/oportunidades/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<Oportunidad> actualizar(
             @PathVariable Long id,
             @RequestParam Long usuarioId,
@@ -43,7 +43,7 @@ public class OportunidadController {
         return ResponseEntity.ok(oportunidadService.actualizar(id, oportunidad, usuarioId));
     }
 
-    @PatchMapping("/oportunidades/{id}/asignar")
+    @PatchMapping("/{id}/asignar")
     public ResponseEntity<Oportunidad> reasignar(
             @PathVariable Long id,
             @RequestParam Long supervisorId,
@@ -51,15 +51,9 @@ public class OportunidadController {
         return ResponseEntity.ok(oportunidadService.reasignar(id, request, supervisorId));
     }
 
-    @GetMapping("/dashboard/resumen")
-    public ResponseEntity<DashboardResumenDTO> dashboard(@RequestParam(required = false) Long usuarioId) {
-        return ResponseEntity.ok(oportunidadService.obtenerResumenDashboard(usuarioId));
-    }
-
-    @DeleteMapping("/oportunidades/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         oportunidadService.eliminar(id);
         return ResponseEntity.noContent().build();
     }
-
 }
